@@ -98,6 +98,12 @@
     if (!indice.hidden || e.target.closest("a,button,video[controls]")) return;
     sigue();
   });
+  // the opening video starts muted (browsers require it); this button restarts it with sound
+  $$(".sonido").forEach(b => {
+    const v = $("video", b.closest(".lamina"));
+    b.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } };
+    v.onvolumechange = () => { b.textContent = v.muted ? "SOUND ON" : "SOUND OFF"; };
+  });
   addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
