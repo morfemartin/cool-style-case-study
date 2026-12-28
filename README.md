@@ -4,7 +4,7 @@
 
 # Cool Style
 
-**A designer's workflow, powered by code and AI. Zero generated artwork.**
+**A designer's workflow, powered by code and AI. Zero AI-generated artwork.**
 
 [The idea](#the-idea) · [The story](#it-started-with-a-girl-who-already-knew) · [The colors](#choosing-the-colors) · [The workflow](#the-workflow) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
 
