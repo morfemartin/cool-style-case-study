@@ -292,4 +292,4 @@ AI coding assistants wrote the code under my direction. None of the artwork come
 
 This repository holds the engine, the story and the presentation (in [`docs/`](docs)). The scripts for the final artwork, the production files and the client material stay private.
 
-© 2026 Martin Alejandro Morfe Carballo. All rights reserved. The Cool Style name, logo, artwork and the photos of its founder belong to their owners and are shown with permission. See [LICENSE](LICENSE). The Press Start 2P font is under its own [open license](docs/OFL.txt).
+© 2026 Martin Alejandro Morfe Carballo. All rights reserved. The Cool Style name, logo, artwork and the photos of its founder belong to their owners and are shown with permission. The moodboard images in the presentation are references and belong to their authors. See [LICENSE](LICENSE). The Press Start 2P font is under its own [open license](docs/OFL.txt).
