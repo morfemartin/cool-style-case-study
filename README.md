@@ -6,7 +6,7 @@
 
 **A designer's workflow, powered by code and AI. Zero generated artwork.**
 
-[The idea](#the-idea) · [The story](#it-started-with-a-star) · [The workflow](#the-workflow) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
+[The idea](#the-idea) · [The story](#it-started-with-a-girl-who-already-knew) · [The colors](#choosing-the-colors) · [The workflow](#the-workflow) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
 
 [![tests](https://github.com/morfemartin/cool-style-case-study/actions/workflows/tests.yml/badge.svg)](https://github.com/morfemartin/cool-style-case-study/actions/workflows/tests.yml)
 
@@ -18,19 +18,75 @@ Most people use AI in design like this: type a prompt, get a picture, hope for t
 
 I tried something else. **For the brand's artwork, I never asked AI for an image. I asked it for code that draws.**
 
-The process stayed the one designers already know: brief, sketch, rules, versions, critique, final files. AI wrote the programs. I made the decisions. What came out is not a flat picture but a drawing made of instructions, which can be edited, repeated and sent to print.
+The process stayed the one designers already know: brief, sketch, rules, versions, critique, final files. She had the vision. I made the design decisions. AI wrote the programs. What came out is not a flat picture but a drawing made of instructions, which can be edited, repeated and sent to print.
 
 > **AI wrote the code. The code drew the art. A designer decided what was good.**
 
 This is the story of a real brand made that way.
 
-## It started with a star
+## It started with a girl who already knew
 
-It was lopsided. Eight uneven rays in chunky pixels, one of them far too long, shooting off toward the bottom right corner. The founder of Cool Style was already building T-shirt designs around it.
+Before there was a grid, a palette or a line of code, there was a Venezuelan girl with a clear picture in her head.
+
+She looked around and felt that clothes were missing something: **color**. Strong, vibrant color. She wanted her friends to put on one of her T-shirts, feel different from everyone else and start wearing color too. She had already made her first designs, full of early-2000s attitude and her own sense of humor. When she was asked what her brand would say if it could say only one thing, she had the answer ready:
+
+> *"Icónico. Dejando huellas."*
+>
+> Iconic. Leaving footprints.
+
+So the vision was not missing. I did not have to invent a brand. What was missing was everything between an idea in her head and a shirt on somebody's back: which yellow, exactly? How big? In how many inks? What happens when it shrinks to the size of a sticker?
+
+**My job was to make her idea executable.** Designers and programmers both use that word, and here it means the same thing: clear enough that someone, or something, can carry it out without guessing.
+
+## Turning a feeling into a rule
+
+A person says a feeling. A designer turns it into a decision. Code turns the decision into something that holds every single time.
+
+| What she told us | What design decided | What code does with it |
+| --- | --- | --- |
+| Clothes need strong, vibrant colors | Color leads. No empty white or black backgrounds | Five exact values, and nothing outside them |
+| Pink is her favorite. Neon green and gray are not | Pink carries the emotion. Yellow must stay warm | Measures the hue and rejects a yellow that leans green |
+| She loves the 2000s and already had a pixel star | One pixel grid for the whole world | Every drawing is a grid of whole cells |
+| Her favorite food is fried fish with tostones | Venezuela shows up through daily life | Eleven stickers built from the same rules |
+| If the brand were an animal, it would be a relaxed koala | Give it sunglasses | Sticker number one |
+
+Read it left to right and it is a brand. Read it right to left and it is a specification. **That middle column is where design and code meet.**
+
+## Choosing the colors
+
+**Pink came first**, because it is hers. **Violet** became the ground everything stands on: it was already in her designs, and it is dark enough for white and yellow to shine on top. **Yellow** is the spark. **Black** and **white** do the quiet work, as outlines, sticker borders and fabric.
+
+Then yellow gave us trouble. The first one looked great alone, but something about it was off. It was drifting toward neon green, one of the two colors she likes least.
+
+Our eyes caught it. Numbers explain it. On the color wheel, pure yellow sits at 60 degrees, and past that point it starts turning green. The first yellow was at 62.7. The one we kept is at 58.1. **Less than five degrees apart, and on opposite sides of what she wanted.**
+
+![Two yellows side by side, one leaning green and one warm, above four examples of text on violet and yellow](docs/img/color.png)
+
+A preference like that usually lives in a designer's memory, or gets lost in a chat. Here it became a function:
+
+```python
+def leans_green(color):
+    """True for anything past pure yellow on the way to green and cyan."""
+    return 60 < hue(color) < 180
+```
+
+Then came the opposite case. By the numbers, black on yellow is the most readable pair in the whole palette, at 18 to 1. We banned it anyway. This brand exists to put more color into the world, and black lettering takes it away. No formula would tell you that, so the code does not pretend to have one:
+
+```python
+BANNED_BY_TASTE = {("black", "yellow"), ("black", "pink")}
+```
+
+That line may be the most honest one in this repository. **Code can measure what works. Somebody still has to know what belongs.**
+
+You can run the rules yourself in [`examples/palette.py`](examples/palette.py).
+
+## Then came the star
+
+She already had a symbol: a star in chunky pixels, with eight uneven rays. It was lopsided. One ray was far too long, shooting off toward the bottom right corner.
 
 The usual professional move is to fix a star like that: even out the rays, center it, smooth the edges. You would get a cleaner star, and it could belong to anyone.
 
-The brief asked for the opposite: polish it, don't redesign it. That long ray is what makes the star look like it is moving. So the real job was to **get it ready for the real world without sanding off its personality**.
+The brief asked for the opposite: polish it, don't redesign it. That long ray is what makes the star look like it is moving. So we had to **get it ready for the real world without sanding off its personality**.
 
 The real world, for a clothing brand, means a screen-printing press, a die-cut sticker, a neck label and a phone screen. That is where the trouble began.
 
@@ -82,7 +138,7 @@ The star alone went through 20 shaded versions before a direction won. Making 20
 
 ### What AI did not do
 
-It did not choose the style, judge the results or know when to stop. It did not draw the original star either; a person did. Some things were simply better by hand: I finished the character in a pixel editor, and code turned my pixels into vectors.
+It did not choose the style, judge the results or know when to stop. It did not have the idea or draw the original star either; she did. Some things were simply better by hand: I finished the character in a pixel editor, and code turned my pixels into vectors.
 
 There was one exception, outside the artwork. To preview the shirts, I used an image generator for photos of blank T-shirts, and code placed the real designs on top. The rule was strict: a generator never touches the logo, the letters or the pixels, because it bends them. Those previews are not in this repository.
 
@@ -108,7 +164,7 @@ There are no smooth gradients here. Each star uses a short ramp of flat colors, 
 
 ### Loud, but readable
 
-The palette is violet, pink and yellow, and none of them is shy. Contrast decides who gets to carry text:
+The [color story](#choosing-the-colors) explains where the palette came from. In daily use, contrast decides which pairs get to carry text:
 
 | Pairing | Contrast | Verdict |
 | --- | ---: | --- |
@@ -116,6 +172,7 @@ The palette is violet, pink and yellow, and none of them is shy. Contrast decide
 | Yellow on violet | 6.3 : 1 | Headlines, the signature look |
 | White on pink | 3.1 : 1 | Large text only |
 | White on yellow | 1.2 : 1 | Never |
+| Black on yellow | 18.2 : 1 | Never, by choice |
 
 ![The Cool Style logo on violet, pink, yellow and black](docs/img/logo.png)
 
@@ -182,7 +239,8 @@ The engine is about 100 lines of logic with no dependencies. Pillow is there onl
 | [`pixelvector/grid.py`](pixelvector/grid.py) | Text grids and the die-cut border |
 | [`pixelvector/raster.py`](pixelvector/raster.py) | PNGs with hard edges |
 | [`examples/sticker.py`](examples/sticker.py) | A sticker, from text to print file |
-| [`tests/test_vector.py`](tests/test_vector.py) | The round-trip tests |
+| [`examples/palette.py`](examples/palette.py) | The color rules: what math decides and what taste decides |
+| [`tests/`](tests) | The round-trip tests and the color tests |
 
 ---
 
@@ -197,6 +255,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m examples.sticker   # creates out/sparkle.svg and out/sparkle.png
+python -m examples.palette   # prints what each color pair may do
 python -m unittest           # runs the tests
 ```
 
@@ -212,18 +271,20 @@ KKWWYYYYYPPPPKK.
 
 Change a letter, run it again, and you have a new sticker.
 
-## Where the star ended up
+## Leaving footprints
 
-Go back to the animation at the top. The star falls over Caracas, the character runs in, jumps and punches it, and it bursts into the logo. It is still lopsided. The tail is still too long.
+Go back to the animation at the top. The star falls over Caracas. A girl in pixels runs in, jumps and punches it, and it bursts into the logo. That is her. The star is still lopsided. The tail is still too long. The colors are as loud as she asked for.
 
-That was the point all along. Good tools do not have to make things more uniform. Sometimes they are what lets the odd part stay.
+That was the point all along. The idea was hers from the start. Design gave it rules, and code made those rules repeatable, so it can be printed, cut, animated and grown without turning into something else.
+
+Good tools do not have to make things more uniform. Sometimes they are what lets a person's own idea walk out into the world and leave footprints.
 
 ---
 
 ## Credits
 
 **Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Studio](https://morfe.studio).
-**The original star and garment ideas:** the founder of Cool Style.
+**The vision, the original star and the garment ideas:** the founder of Cool Style.
 
 AI coding assistants wrote the code under my direction. None of the images in this repository come from an AI image generator.
 
