@@ -4,7 +4,7 @@
 
 # Cool Style
 
-**A designer's workflow, powered by code and AI. Zero generated images.**
+**A designer's workflow, powered by code and AI. Zero generated artwork.**
 
 [The idea](#the-idea) · [The story](#it-started-with-a-star) · [The workflow](#the-workflow) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
 
@@ -16,7 +16,7 @@
 
 Most people use AI in design like this: type a prompt, get a picture, hope for the best. The picture may look great, but you cannot open it up, move one pixel or explain why it looks that way.
 
-I tried something else. **I never asked AI for an image. I asked it for code that draws.**
+I tried something else. **For the brand's artwork, I never asked AI for an image. I asked it for code that draws.**
 
 The process stayed the one designers already know: brief, sketch, rules, versions, critique, final files. AI wrote the programs. I made the decisions. What came out is not a flat picture but a drawing made of instructions, which can be edited, repeated and sent to print.
 
@@ -83,6 +83,8 @@ The star alone went through 20 shaded versions before a direction won. Making 20
 ### What AI did not do
 
 It did not choose the style, judge the results or know when to stop. It did not draw the original star either; a person did. Some things were simply better by hand: I finished the character in a pixel editor, and code turned my pixels into vectors.
+
+There was one exception, outside the artwork. To preview the shirts, I used an image generator for photos of blank T-shirts, and code placed the real designs on top. The rule was strict: a generator never touches the logo, the letters or the pixels, because it bends them. Those previews are not in this repository.
 
 ### Try it on your own project
 
@@ -223,7 +225,7 @@ That was the point all along. Good tools do not have to make things more uniform
 **Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Studio](https://morfe.studio).
 **The original star and garment ideas:** the founder of Cool Style.
 
-AI coding assistants wrote the code under my direction. None of the artwork shown here is an AI-generated image.
+AI coding assistants wrote the code under my direction. None of the images in this repository come from an AI image generator.
 
 This repository holds the engine and the story. The scripts for the final artwork, the production files and the client material stay private.
 
