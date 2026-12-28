@@ -285,7 +285,7 @@ Good tools do not have to make things more uniform. Sometimes they are what lets
 
 ## Credits
 
-**Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Studio](https://morfe.studio).
+**Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Maison](https://morfe.studio).
 **The vision, the original star and the garment ideas:** the founder of Cool Style.
 
 AI coding assistants wrote the code under our direction. None of the artwork comes from an AI image generator. The only generated images are the blank T-shirts under the designs in the presentation.
