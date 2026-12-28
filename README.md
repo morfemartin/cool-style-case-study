@@ -6,6 +6,8 @@
 
 **A designer's workflow, powered by code and AI. Zero AI-generated artwork.**
 
+**[View the presentation](https://morfemartin.github.io/cool-style-case-study/)**
+
 [The idea](#the-idea) · [The story](#it-started-with-a-girl-who-already-knew) · [The colors](#choosing-the-colors) · [The workflow](#the-workflow) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
 
 [![tests](https://github.com/morfemartin/cool-style-case-study/actions/workflows/tests.yml/badge.svg)](https://github.com/morfemartin/cool-style-case-study/actions/workflows/tests.yml)
@@ -140,7 +142,7 @@ The star alone went through 20 shaded versions before a direction won. Making 20
 
 It did not choose the style, judge the results or know when to stop. It did not have the idea or draw the original star either; she did. Some things were simply better by hand: I finished the character in a pixel editor, and code turned my pixels into vectors.
 
-There was one exception, outside the artwork. To preview the shirts, I used an image generator for photos of blank T-shirts, and code placed the real designs on top. The rule was strict: a generator never touches the logo, the letters or the pixels, because it bends them. Those previews are not in this repository.
+There was one exception, outside the artwork. To preview the shirts, I used an image generator for photos of blank T-shirts, and code placed the real designs on top. The rule was strict: a generator never touches the logo, the letters or the pixels, because it bends them. Those previews appear only in the [presentation](https://morfemartin.github.io/cool-style-case-study/), where they are labeled.
 
 ### Try it on your own project
 
@@ -286,8 +288,8 @@ Good tools do not have to make things more uniform. Sometimes they are what lets
 **Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Studio](https://morfe.studio).
 **The vision, the original star and the garment ideas:** the founder of Cool Style.
 
-AI coding assistants wrote the code under my direction. None of the images in this repository come from an AI image generator.
+AI coding assistants wrote the code under my direction. None of the artwork comes from an AI image generator. The only generated images are the blank T-shirts under the designs in the presentation.
 
-This repository holds the engine and the story. The scripts for the final artwork, the production files and the client material stay private.
+This repository holds the engine, the story and the presentation (in [`docs/`](docs)). The scripts for the final artwork, the production files and the client material stay private.
 
-© 2026 Martin Alejandro Morfe Carballo. All rights reserved. The Cool Style name, logo and artwork belong to their owners and are shown with permission. See [LICENSE](LICENSE).
+© 2026 Martin Alejandro Morfe Carballo. All rights reserved. The Cool Style name, logo and artwork belong to their owners and are shown with permission. See [LICENSE](LICENSE). The Press Start 2P font is under its own [open license](docs/OFL.txt).
