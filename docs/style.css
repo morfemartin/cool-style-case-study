@@ -287,3 +287,20 @@ body:has(.activa .llena:not(.oculto) video) .mando { bottom: var(--abajo, 10px);
 .pasos-g .titulo { font-size: 66px; }
 .pasos-g .titulo .ln { margin-left: 0; margin-bottom: .22em; }
 .cierre { left: 0; right: 0; top: 330px; color: var(--amarillo); }
+.formatos { left: 60px; right: 60px; top: 150px; display: flex; justify-content: space-between; color: #fff; }
+.formatos figure, .destacadas figure { margin: 0; text-align: center; }
+.formatos video { height: 690px; display: block; margin-bottom: 44px; }
+.formatos figure:first-child video { width: 1226px; }
+.formatos figure:last-child video { width: 552px; }
+.formatos .pixel, .destacadas .pixel { font-size: 26px; }
+.fondos-p { left: 90px; right: 90px; top: 140px; display: flex; justify-content: space-between; align-items: center; }
+.fondos-p img { height: 820px; display: block; }
+.fondos-p img:first-child { width: 850px; height: auto; }
+.tel.solas { left: 90px; right: 90px; }
+.tel.solas figure { width: auto; }
+.tel.solas figure:not(.perfiles) img { width: auto; height: 830px; }
+.tel.solas .perfiles { height: 830px; }
+.destacadas { left: 90px; right: 90px; top: 280px; display: flex; justify-content: space-between; color: #fff; }
+.destacadas img { width: 390px; height: 390px; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 0 0 10px var(--rosa); display: block; margin: 10px 10px 60px; }
+.canva { left: 50%; translate: -50% 0; top: 130px; }
+.canva img { height: 800px; display: block; border: 8px solid var(--amarillo); }
