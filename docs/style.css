@@ -256,11 +256,34 @@ body:has(.activa .llena:not(.oculto) video) .mando { bottom: var(--abajo, 10px);
 .porque .pixel { margin-top: 56px; font-size: 24px; color: var(--amarillo); }
 .sonido { right: 50px; bottom: 50px; border: 0; cursor: pointer; font: 400 26px/1 "Press Start 2P", monospace; background: var(--amarillo); color: var(--violeta); padding: 28px 32px 24px; }
 .sonido:focus-visible { outline: 6px solid #fff; }
-.creando { left: 110px; top: 130px; width: 860px; height: 860px; background: var(--amarillo); display: flex; align-items: center; justify-content: flex-end; }
-.creando img { height: 780px; display: block; }
-.lema { left: 1050px; top: 370px; width: 800px; color: #fff; }
-.lema .titulo { font-size: 98px; }
-.lema .titulo .ln { margin-left: 0; }
 .ideas { left: 1010px; top: 130px; width: 860px; height: 860px; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 24px; }
 .ideas img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-height: 500px) { .sonido { font-size: 40px; } }
+.ella { left: 60px; top: 110px; width: 910px; height: 970px; }
+.ella .astro { position: absolute; left: 0; top: 40px; width: 900px; height: 860px; }
+.ella .astro img, .ella .retrato img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+.ella .retrato { position: absolute; left: 0; bottom: 0; width: 900px; height: 930px; }
+.editor { inset: 0; color: var(--violeta); }
+.editor .lienzo { position: absolute; left: 110px; top: 130px; width: 860px; height: 860px; cursor: crosshair; touch-action: none; }
+.editor path, .editor circle, .editor rect { shape-rendering: crispEdges; }
+.editor circle { shape-rendering: auto; }
+.editor .panel { position: absolute; left: 1040px; top: 130px; width: 780px; height: 860px; }
+.fila-m { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
+.fila-m .pixel { width: 260px; font-size: 24px; }
+.fila-m button { width: 84px; height: 84px; border: 5px solid #000; padding: 0; cursor: pointer; }
+.fila-m button.puesta { outline: 8px solid var(--rosa); }
+.fila-m button:focus-visible, .reinicia:focus-visible { outline: 8px solid var(--violeta); outline-offset: 5px; }
+.cuenta { margin: 40px 0 0; font-size: 26px; line-height: 1.8; white-space: pre-line; }
+.reinicia { position: absolute; right: 26px; top: 250px; font: 400 24px/1 "Press Start 2P", monospace; background: var(--violeta); color: #fff; border: 0; padding: 26px 26px 22px; cursor: pointer; }
+.usos { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 24px; }
+.usos > svg { width: 244px; height: 400px; }
+.entregas-g { left: 120px; right: 120px; top: 150px; height: 830px; display: grid; grid-template: 1fr 1fr / repeat(3, minmax(0, 1fr)); gap: 24px; }
+.entregas-g > div { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20px; }
+.entregas-g .titulo { font-size: 46px; }
+.entregas-g .pixel { margin-top: 40px; font-size: 19px; }
+.pasos-g { left: 200px; right: 120px; top: 170px; display: grid; gap: 26px; color: #fff; }
+.pasos-g > div { display: flex; align-items: center; gap: 80px; height: 180px; }
+.pasos-g .pixel { font-size: 90px; line-height: 1; width: 110px; color: var(--amarillo); }
+.pasos-g .titulo { font-size: 66px; }
+.pasos-g .titulo .ln { margin-left: 0; margin-bottom: .22em; }
+.cierre { left: 0; right: 0; top: 330px; color: var(--amarillo); }

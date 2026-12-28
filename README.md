@@ -18,9 +18,9 @@
 
 Most people use AI in design like this: type a prompt, get a picture, hope for the best. The picture may look great, but you cannot open it up, move one pixel or explain why it looks that way.
 
-I tried something else. **For the brand's artwork, I never asked AI for an image. I asked it for code that draws.**
+We tried something else. **For the brand's artwork, we never asked AI for an image. We asked it for code that draws.**
 
-The process stayed the one designers already know: brief, sketch, rules, versions, critique, final files. She had the vision. I made the design decisions. AI wrote the programs. What came out is not a flat picture but a drawing made of instructions, which can be edited, repeated and sent to print.
+The process stayed the one designers already know: brief, sketch, rules, versions, critique, final files. She had the vision. We made the design decisions. AI wrote the programs. What came out is not a flat picture but a drawing made of instructions, which can be edited, repeated and sent to print.
 
 > **AI wrote the code. The code drew the art. A designer decided what was good.**
 
@@ -36,9 +36,9 @@ She looked around and felt that clothes were missing something: **color**. Stron
 >
 > Iconic. Leaving footprints.
 
-So the vision was not missing. I did not have to invent a brand. What was missing was everything between an idea in her head and a shirt on somebody's back: which yellow, exactly? How big? In how many inks? What happens when it shrinks to the size of a sticker?
+So the vision was not missing. We did not have to invent a brand. What was missing was everything between an idea in her head and a shirt on somebody's back: which yellow, exactly? How big? In how many inks? What happens when it shrinks to the size of a sticker?
 
-**My job was to make her idea executable.** Designers and programmers both use that word, and here it means the same thing: clear enough that someone, or something, can carry it out without guessing.
+**Our job was to make her idea executable.** Designers and programmers both use that word, and here it means the same thing: clear enough that someone, or something, can carry it out without guessing.
 
 ## Turning a feeling into a rule
 
@@ -98,7 +98,7 @@ Pixel art is made of squares, so the obvious way to turn it into vector art is o
 
 Then you open the file in design software, zoom in, and hairline cracks can appear between the squares, with the background showing through. And if you want to change one color, you have hundreds of loose tiles to pick up.
 
-I could have redrawn everything by hand. But there was a whole brand coming: logos, stickers, characters, an animated city. So, with AI writing the code, I built a small program that looks at the pixels the way a designer does. **It sees one shape, not 441 squares.**
+We could have redrawn everything by hand. But there was a whole brand coming: logos, stickers, characters, an animated city. So, with AI writing the code, we built a small program that looks at the pixels the way a designer does. **It sees one shape, not 441 squares.**
 
 ![The star as 441 separate squares, next to the same star as one traced outline](docs/img/outline.png)
 
@@ -140,9 +140,9 @@ The star alone went through 20 shaded versions before a direction won. Making 20
 
 ### What AI did not do
 
-It did not choose the style, judge the results or know when to stop. It did not have the idea or draw the original star either; she did. Some things were simply better by hand: I finished the character in a pixel editor, and code turned my pixels into vectors.
+It did not choose the style, judge the results or know when to stop. It did not have the idea or draw the original star either; she did. Some things were simply better by hand: we finished the character in a pixel editor, and code turned our pixels into vectors.
 
-There was one exception, outside the artwork. To preview the shirts, I used an image generator for photos of blank T-shirts, and code placed the real designs on top. The rule was strict: a generator never touches the logo, the letters or the pixels, because it bends them. Those previews appear only in the [presentation](https://morfemartin.github.io/cool-style-case-study/), where they are labeled.
+There was one exception, outside the artwork. To preview the shirts, we used an image generator for photos of blank T-shirts, and code placed the real designs on top. The rule was strict: a generator never touches the logo, the letters or the pixels, because it bends them. Those previews appear only in the [presentation](https://morfemartin.github.io/cool-style-case-study/), where they are labeled.
 
 ### Try it on your own project
 
@@ -158,7 +158,7 @@ There was one exception, outside the artwork. To preview the shirts, I used an i
 
 ### Respect the odd part
 
-The final star sits on a 40 × 40 grid. I tidied the steps along each ray and kept the imbalance. That long tail also decided how it moves: like a shooting star.
+The final star sits on a 40 × 40 grid. We tidied the steps along each ray and kept the imbalance. That long tail also decided how it moves: like a shooting star.
 
 ![Five shaded versions of the star](docs/img/shading.png)
 
@@ -229,7 +229,7 @@ Two pixels that touch only diagonally share a single point. Arrive there and you
 
 The rule is one line of geometry: **always turn right**. Each pixel stays in its own loop and no outline ever crosses.
 
-### How I know it works
+### How we know it works
 
 The tests do not compare against saved files. They generate 200 random grids, trace each one, then fill the outlines back in with a different algorithm. Every pixel has to come home. The signed area of the loops must also equal the number of pixels, which catches a hole running the wrong way.
 
@@ -288,7 +288,7 @@ Good tools do not have to make things more uniform. Sometimes they are what lets
 **Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Studio](https://morfe.studio).
 **The vision, the original star and the garment ideas:** the founder of Cool Style.
 
-AI coding assistants wrote the code under my direction. None of the artwork comes from an AI image generator. The only generated images are the blank T-shirts under the designs in the presentation.
+AI coding assistants wrote the code under our direction. None of the artwork comes from an AI image generator. The only generated images are the blank T-shirts under the designs in the presentation.
 
 This repository holds the engine, the story and the presentation (in [`docs/`](docs)). The scripts for the final artwork, the production files and the client material stay private.
 

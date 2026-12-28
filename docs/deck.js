@@ -104,6 +104,74 @@
     b.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } };
     v.onvolumechange = () => { b.textContent = v.muted ? "SOUND ON" : "SOUND OFF"; };
   });
+  // ---------- live editor: the same tracing idea as pixelvector/vector.py, in the browser
+  // Every pixel has four clockwise edges; shared edges cancel, and what is left is the outline.
+  function trace(cells) {
+    const next = new Map(), key = (x, y) => x + "," + y;
+    const add = (a, b) => { const k = key(...a); next.has(k) || next.set(k, []); next.get(k).push(b); };
+    for (const c of cells) {
+      const [x, y] = c.split(",").map(Number);
+      if (!cells.has(key(x, y - 1))) add([x, y], [x + 1, y]);
+      if (!cells.has(key(x + 1, y))) add([x + 1, y], [x + 1, y + 1]);
+      if (!cells.has(key(x, y + 1))) add([x + 1, y + 1], [x, y + 1]);
+      if (!cells.has(key(x - 1, y))) add([x, y + 1], [x, y]);
+    }
+    const loops = [];
+    while (next.size) {
+      const start = [...next.keys()].sort((a, b) => { const [p, q] = [a.split(","), b.split(",")]; return p[0] - q[0] || p[1] - q[1]; })[0];
+      next.get(start).sort((a, b) => a[0] - b[0] || a[1] - b[1]); let at = start.split(",").map(Number), dir = null; const loop = [];
+      do {
+        const k = key(...at), outs = next.get(k);
+        // where two pixels touch by a corner, turn right so they stay separate shapes
+        let i = 0;
+        if (outs.length > 1 && dir) i = Math.max(0, outs.findIndex(b => b[0] - at[0] === -dir[1] && b[1] - at[1] === dir[0]));
+        const b = outs.splice(i, 1)[0]; if (!outs.length) next.delete(k);
+        const d = [b[0] - at[0], b[1] - at[1]];
+        if (!dir || d[0] !== dir[0] || d[1] !== dir[1]) loop.push(at);
+        dir = d; at = b;
+      } while (key(...at) !== start);
+      const [p, q] = [loop[0], loop[1]], z = loop[loop.length - 1];
+      if (loop.length > 2 && ((p[0] === q[0] && p[0] === z[0]) || (p[1] === q[1] && p[1] === z[1]))) loop.shift();
+      loops.push(loop);
+    }
+    return loops;
+  }
+  $$(".editor").forEach(ed => {
+    const base = ed.dataset.cells.split("/").flatMap((r, y) => [...r].flatMap((c, x) => c === "X" ? [x + "," + y] : []));
+    const canvas = $(".lienzo", ed), INICIO = { star: "#FCF521", back: "#6B1BE3" };
+    let cells = new Set(base), color = { ...INICIO }, brush = null, last = null;
+    const draw = () => {
+      const loops = trace(cells), points = loops.reduce((a, l) => a + l.length, 0);
+      const d = loops.map(l => "M" + l.map(p => p.join(" ")).join("L") + "Z").join("");
+      $$(".e", ed).forEach(p => { p.setAttribute("d", d); p.setAttribute("fill", color.star); });
+      $$(".f", ed).forEach(p => p.setAttribute("fill", color.back));
+      $$("[data-star]", ed).forEach(b => b.classList.toggle("puesta", b.dataset.star === color.star));
+      $$("[data-back]", ed).forEach(b => b.classList.toggle("puesta", b.dataset.back === color.back));
+      $(".cuenta", ed).textContent = cells.size + " PIXELS\n" + loops.length + (loops.length === 1 ? " OUTLINE\n" : " OUTLINES\n") + points + " POINTS";
+    };
+    const cellAt = e => { const r = canvas.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * 40), Math.floor((e.clientY - r.top) / r.height * 40)]; };
+    const paint = e => {
+      const to = cellAt(e), from = last || to, n = Math.max(1, Math.abs(to[0] - from[0]), Math.abs(to[1] - from[1]));
+      for (let i = 0; i <= n; i++) {
+        const x = Math.round(from[0] + (to[0] - from[0]) * i / n), y = Math.round(from[1] + (to[1] - from[1]) * i / n);
+        if (x >= 0 && y >= 0 && x < 40 && y < 40) brush ? cells.add(x + "," + y) : cells.delete(x + "," + y);
+      }
+      last = to; draw();
+    };
+    canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); brush = !cells.has(cellAt(e).join(",")); last = null; paint(e); });
+    canvas.addEventListener("pointermove", e => { if (brush !== null) paint(e); });
+    for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, () => { brush = null; });
+    ed.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const which = b.dataset.star ? "star" : "back", other = which === "star" ? "back" : "star", c = b.dataset[which];
+      if (b.matches(".reinicia")) { cells = new Set(base); color = { ...INICIO }; }
+      else { if (c === color[other]) color[other] = color[which]; color[which] = c; }
+      draw();
+    });
+    // drawing must not turn the page
+    for (const t of ["pointerdown", "pointerup", "click"]) ed.addEventListener(t, e => e.stopPropagation());
+    draw();
+  });
   addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
