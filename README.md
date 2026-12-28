@@ -44,7 +44,7 @@ A person says a feeling. A designer turns it into a decision. Code turns the dec
 
 | What she told us | What design decided | What code does with it |
 | --- | --- | --- |
-| Clothes need strong, vibrant colors | Color leads. No empty white or black backgrounds | Five exact values, and nothing outside them |
+| Clothes need strong, vibrant colors | Color leads. No empty white or black backgrounds | Five exact brand colors, stored once and reused everywhere |
 | Pink is her favorite. Neon green and gray are not | Pink carries the emotion. Yellow must stay warm | Measures the hue and rejects a yellow that leans green |
 | She loves the 2000s and already had a pixel star | One pixel grid for the whole world | Every drawing is a grid of whole cells |
 | Her favorite food is fried fish with tostones | Venezuela shows up through daily life | Eleven stickers built from the same rules |
