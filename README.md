@@ -4,13 +4,25 @@
 
 # Cool Style
 
-**A clothing brand from Venezuela, drawn one pixel at a time and compiled like software.**
+**A designer's workflow, powered by code and AI. Zero generated images.**
 
-[The story](#it-started-with-a-star) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
+[The idea](#the-idea) · [The story](#it-started-with-a-star) · [The workflow](#the-workflow) · [For designers](#for-designers) · [For engineers](#for-engineers) · [Run it](#run-it)
 
 [![tests](https://github.com/morfemartin/cool-style-case-study/actions/workflows/tests.yml/badge.svg)](https://github.com/morfemartin/cool-style-case-study/actions/workflows/tests.yml)
 
 </div>
+
+## The idea
+
+Most people use AI in design like this: type a prompt, get a picture, hope for the best. The picture may look great, but you cannot open it up, move one pixel or explain why it looks that way.
+
+I tried something else. **I never asked AI for an image. I asked it for code that draws.**
+
+The process stayed the one designers already know: brief, sketch, rules, versions, critique, final files. AI wrote the programs. I made the decisions. What came out is not a flat picture but a drawing made of instructions, which can be edited, repeated and sent to print.
+
+> **AI wrote the code. The code drew the art. A designer decided what was good.**
+
+This is the story of a real brand made that way.
 
 ## It started with a star
 
@@ -28,11 +40,57 @@ Pixel art is made of squares, so the obvious way to turn it into vector art is o
 
 Then you open the file in design software, zoom in, and hairline cracks can appear between the squares, with the background showing through. And if you want to change one color, you have hundreds of loose tiles to pick up.
 
-I could have redrawn everything by hand. But there was a whole brand coming: logos, stickers, characters, an animated city. So I wrote a small program that looks at the pixels the way a designer does. **It sees one shape, not 441 squares.**
+I could have redrawn everything by hand. But there was a whole brand coming: logos, stickers, characters, an animated city. So, with AI writing the code, I built a small program that looks at the pixels the way a designer does. **It sees one shape, not 441 squares.**
 
 ![The star as 441 separate squares, next to the same star as one traced outline](docs/img/outline.png)
 
 The star, the logo and the stickers all live as grids of cells in Python. Same grid in, same drawing out, every time.
+
+---
+
+## The workflow
+
+```mermaid
+flowchart LR
+    A[Brief and sketches] --> B[Rules]
+    B --> C[AI writes code]
+    C --> D[Code draws]
+    D --> E{Designer looks}
+    E -- not yet --> B
+    E -- approved --> F[Final files]
+```
+
+| Step | What the designer does | What code and AI do |
+| --- | --- | --- |
+| **1. Brief** | Listen, collect references, sketch the logo by hand | |
+| **2. Rules** | Choose the palette, the grid and what is off limits | Store them as exact values |
+| **3. Versions** | Ask for directions worth comparing | Draw them all from the same rules |
+| **4. Critique** | Look, reject, point at what feels wrong | Change the code and draw again |
+| **5. Delivery** | Approve | Export SVG, PNG, animation and print films |
+
+### "Move it up two pixels"
+
+Step 4 is where this pays off. Design feedback is usually small and specific, and code is good at small and specific. These are real notes from the project:
+
+- Lift the lettering two pixels, because it looked low even though it was mathematically centered.
+- Take the lettuce off the fish plate and make the fish bigger.
+- Drop the oval sticker and replace it with a capybara.
+
+With an image generator, each note means a new picture and a new roll of the dice. Here each one was an edit to the code, and **everything that was already right stayed exactly where it was**.
+
+The star alone went through 20 shaded versions before a direction won. Making 20 was cheap. Knowing which one to keep was the work.
+
+### What AI did not do
+
+It did not choose the style, judge the results or know when to stop. It did not draw the original star either; a person did. Some things were simply better by hand: I finished the character in a pixel editor, and code turned my pixels into vectors.
+
+### Try it on your own project
+
+1. **Write the rules before the prompt.** Exact colors, grid size and a list of things you do not want.
+2. **Ask for a program, not a picture.** For example: *"Write a Python script that draws this 16 × 16 grid as an SVG, using only these four colors."*
+3. **Look at every result.** Code can run perfectly and still draw something ugly.
+4. **Give feedback you can measure.** "Two pixels up" beats "make it pop".
+5. **Save every approved version.** You can always go back.
 
 ---
 
@@ -165,7 +223,7 @@ That was the point all along. Good tools do not have to make things more uniform
 **Creative direction, design and engineering:** [Martin Alejandro Morfe Carballo](https://github.com/morfemartin), [Morfe Studio](https://morfe.studio).
 **The original star and garment ideas:** the founder of Cool Style.
 
-The code was written with AI coding assistants under my direction. None of the artwork here is an AI-generated image.
+AI coding assistants wrote the code under my direction. None of the artwork shown here is an AI-generated image.
 
 This repository holds the engine and the story. The scripts for the final artwork, the production files and the client material stay private.
 
